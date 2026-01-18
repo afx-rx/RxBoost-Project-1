@@ -7,8 +7,7 @@ import {
   ShoppingBag,
   User,
   Stethoscope,
-  Clock,
-  ShieldCheck,
+
   ChevronRight,
   ClipboardList,
   Sun,
@@ -47,7 +46,7 @@ function App() {
   const [activeTab, setActiveTab] = useState('home');
   const [notes, setNotes] = useState<MedicineNote[]>([]);
   const [uploads, setUploads] = useState<UploadedFile[]>([]);
-  const [isUploading, setIsUploading] = useState(false);
+
   const fileInputRef = useRef<HTMLInputElement>(null);
   const [currentNote, setCurrentNote] = useState({ name: '', details: '' });
   const [isProfileOpen, setIsProfileOpen] = useState(false);
@@ -83,7 +82,7 @@ function App() {
   const handleFileUpload = (event: React.ChangeEvent<HTMLInputElement>) => {
     const files = event.target.files;
     if (files && files.length > 0) {
-      setIsUploading(true);
+
       Array.from(files).forEach(file => {
         const reader = new FileReader();
         reader.onloadend = () => {
@@ -96,7 +95,7 @@ function App() {
             timestamp: new Date().toLocaleString()
           };
           setUploads(prev => [newFile, ...prev]);
-          setIsUploading(false);
+
         };
         reader.readAsDataURL(file);
       });
